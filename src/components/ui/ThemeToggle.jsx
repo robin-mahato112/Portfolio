@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 const themeEvent = 'portfolio-theme-change';
 
@@ -12,7 +13,7 @@ function getStoredTheme() {
     // System preference remains available when storage is blocked.
   }
 
-  return 'dark';
+  return 'light';
 }
 
 function subscribe(callback) {
@@ -26,7 +27,7 @@ function subscribe(callback) {
 }
 
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getStoredTheme, () => 'dark');
+  const theme = useSyncExternalStore(subscribe, getStoredTheme, () => 'light');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -51,9 +52,10 @@ export default function ThemeToggle() {
       type="button"
       aria-label={`Switch to ${nextTheme} mode`}
       aria-pressed={theme === 'light'}
+      title={`Switch to ${nextTheme} mode`}
       onClick={toggleTheme}
     >
-      <span aria-hidden="true">{nextTheme === 'light' ? 'L' : 'D'}</span>
+      {nextTheme === 'light' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 }

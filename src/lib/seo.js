@@ -22,7 +22,7 @@ export const defaultMetadata = {
     url: siteUrl,
     images: [
       {
-        url: '/og-image.svg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Robin Mahato developer portfolio preview',
@@ -33,7 +33,7 @@ export const defaultMetadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/og-image.svg'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,

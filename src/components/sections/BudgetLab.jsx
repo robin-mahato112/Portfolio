@@ -1,62 +1,29 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { portfolio } from '../../data/portfolioContent.js';
 
 export default function BudgetLab() {
   const [balance, setBalance] = useState(680);
   const [days, setDays] = useState(9);
   const [protectedCost, setProtectedCost] = useState(300);
-
-  const result = useMemo(() => {
-    const remaining = Math.max(0, balance - protectedCost);
-    const daily = Math.floor(remaining / Math.max(1, days));
-    const pressure = protectedCost / Math.max(1, balance);
-    const label = pressure >= 0.72 ? 'High' : pressure >= 0.45 ? 'Watch' : 'Manageable';
-    return { daily, label, remaining };
-  }, [balance, days, protectedCost]);
+  const remaining = balance - protectedCost;
+  const daily = Math.floor(Math.max(0, remaining) / days);
+  const currency = (value) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(value);
 
   return (
-    <section id="lab" className="lab-section page-band">
-      <header className="section-intro lab-intro">
-        <p className="eyebrow">{portfolio.lab.eyebrow}</p>
-        <h2>{portfolio.lab.heading}</h2>
-        <span>{portfolio.lab.label}</span>
-      </header>
-      <div className="lab-tool">
-        <div className="pressure-map" aria-hidden="true">
-          <span className="pressure-axis" />
-          <span className="pressure-wave wave-one" />
-          <span className="pressure-wave wave-two" />
-          <span className="pressure-wave wave-three" />
-          <span className="map-label label-payday">PAYDAY<strong>DAY {days}</strong></span>
-          <span className="map-label label-pressure">PRESSURE<strong>{result.label.toUpperCase()}</strong></span>
-        </div>
+    <div className="budget-demo">
+      <div className="demo-heading"><p>{portfolio.lab.heading}</p><button className="icon-button" type="button" title="Reset calculator" aria-label="Reset calculator" onClick={() => { setBalance(680); setDays(9); setProtectedCost(300); }}><RotateCcw size={16} aria-hidden="true" /></button></div>
+      <div className="demo-body">
         <div className="lab-controls">
-          <p className="control-label">SIMULATED SCENARIO</p>
-          <label>
-            <span>Available balance <strong>${balance}</strong></span>
-            <input type="range" min="200" max="1800" step="20" value={balance} onChange={(event) => setBalance(Number(event.target.value))} />
-          </label>
-          <label>
-            <span>Protected costs <strong>${protectedCost}</strong></span>
-            <input type="range" min="0" max="1200" step="20" value={protectedCost} onChange={(event) => setProtectedCost(Number(event.target.value))} />
-          </label>
-          <label>
-            <span>Days until payday <strong>{days} days</strong></span>
-            <input type="range" min="1" max="14" value={days} onChange={(event) => setDays(Number(event.target.value))} />
-          </label>
-          <output className="lab-result" aria-live="polite">
-            <span>SAFE TO SPEND / DAY</span>
-            <strong>${result.daily}</strong>
-            <small>${result.remaining} remains after protected costs</small>
-          </output>
+          <label><span>Balance <strong>{currency(balance)}</strong></span><input type="range" min="200" max="1800" step="20" value={balance} onChange={(event) => setBalance(Number(event.target.value))} /></label>
+          <label><span>Protected essentials <strong>{currency(protectedCost)}</strong></span><input type="range" min="0" max="1200" step="20" value={protectedCost} onChange={(event) => setProtectedCost(Number(event.target.value))} /></label>
+          <label><span>Days to payday <strong>{days}</strong></span><input type="range" min="1" max="14" value={days} onChange={(event) => setDays(Number(event.target.value))} /></label>
         </div>
+        <output className={remaining < 0 ? 'lab-result shortfall' : 'lab-result'} aria-live="polite"><span>Available per day</span><strong>{currency(daily)}</strong><small>{remaining < 0 ? `${currency(-remaining)} short of covering essentials` : `${currency(remaining)} left after essentials`}</small></output>
       </div>
-      <footer className="lab-note">
-        <p>{portfolio.lab.note}</p>
-        <a href="https://github.com/robin-mahato112/budgetbrain" target="_blank" rel="noopener noreferrer">View engineering notes <span aria-hidden="true">↗</span></a>
-      </footer>
-    </section>
+      <p className="lab-note">{portfolio.lab.note}</p>
+    </div>
   );
 }

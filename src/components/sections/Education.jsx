@@ -9,7 +9,6 @@ export default function Education() {
         <article className="card logo-card" key={item.degree}>
           <div className="card-header">
             <div className="card-header-left">
-              <span className="education-mark" aria-hidden="true">UON</span>
               <div>
                 <h3 className="card-title">{item.degree}</h3>
                 <p className="card-desc inline">{item.institution}</p>
@@ -18,7 +17,7 @@ export default function Education() {
             <span className="card-meta">{item.dates}</span>
           </div>
           <div className="term-lines">
-            {item.highlights.map((highlight) => <p key={highlight}><span>&gt;</span> {highlight}</p>)}
+            {item.highlights.map((highlight) => <p key={highlight}>{highlight}</p>)}
           </div>
           <p className="courses-label"><strong>Relevant study:</strong></p>
           <div className="tags">

@@ -1,45 +1,34 @@
+import Image from 'next/image';
+import { ArrowUpRight, ChevronDown, Trophy } from 'lucide-react';
+import BudgetLab from '../sections/BudgetLab';
+
 export default function ProjectCard({ project, index }) {
-  const code = String(index + 2).padStart(2, '0');
-  const visualClass = ['budget', 'transfer', 'fleet', 'unix'][index] || 'system';
+  const isBudget = project.title === 'BudgetBrain';
+  const isWinner = project.badge?.includes('First place');
 
   return (
-    <article className={`project-card project-${visualClass}`}>
-      <div className="project-visual" aria-hidden="true">
-        <span className="visual-code">SYSTEM / {code}</span>
-        <div className="visual-stage">
-          <span className="visual-node node-a" />
-          <span className="visual-node node-b" />
-          <span className="visual-node node-c" />
-          <span className="visual-line line-a" />
-          <span className="visual-line line-b" />
-          <strong>{project.title === 'UniX Course Enrolment System' ? 'UniX' : project.title}</strong>
-        </div>
-      </div>
+    <article className="project-card">
+      <span className="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div className="project-content">
         <div className="project-heading">
-          <div>
-            <p className="project-index">CASE {code}</p>
-            <h3>{project.title}</h3>
-          </div>
-          {project.badge && <span className={project.badge.includes('First place') ? 'badge winner' : 'badge'}>{project.badge}</span>}
+          <h3>{project.title}</h3>
+          {project.badge && <span className={isWinner ? 'project-type winner' : 'project-type'}>{isWinner && <Trophy size={14} aria-hidden="true" />}{project.badge}</span>}
         </div>
         <p className="project-desc">{project.built}</p>
-        <ul className="project-scope">
-          {project.scope.slice(0, 3).map((item) => <li key={item}>{item}</li>)}
+        <ul className="tech-list" aria-label="Technologies">
+          {project.tech.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <div className="tags">
-          {project.tech.map((item) => <span className="tag" key={item}>{item}</span>)}
+        <div className="project-actions">
+          {project.links.map((link) => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}
+          {!project.links.length && <span className="private-project">Private coursework</span>}
         </div>
-        <p className="project-status">{project.status}</p>
-        {project.links?.length > 0 && (
-          <div className="project-links">
-            {project.links.map((link) => link.href ? (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label} <span aria-hidden="true">↗</span>
-              </a>
-            ) : null)}
-          </div>
-        )}
+        <details className="project-details">
+          <summary>Engineering notes <ChevronDown size={16} aria-hidden="true" /></summary>
+          <ul className="project-scope">{project.scope.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p className="project-status">{project.status}</p>
+          {isBudget && <figure className="project-screenshot"><Image src="/images/budgetbrain-login.png" alt="BudgetBrain sign-in page with email and password fields" width={1876} height={829} sizes="(max-width: 700px) 90vw, 800px" /><figcaption>BudgetBrain / sign-in interface</figcaption></figure>}
+        </details>
+        {isBudget && <details className="project-details demo-details"><summary>Try the budget calculator <ChevronDown size={16} aria-hidden="true" /></summary><BudgetLab /></details>}
       </div>
     </article>
   );

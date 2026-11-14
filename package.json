@@ -8,10 +8,11 @@
     "lint": "eslint .",
     "test": "node --test",
     "build": "node scripts/build.mjs",
-    "build:site": "next build",
+    "build:site": "next build --webpack",
     "start": "next start"
   },
   "dependencies": {
+    "lucide-react": "^0.424.0",
     "next": "^16.3.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
