@@ -39,3 +39,13 @@ test('rendered page source has stable section targets', async () => {
     assert.match(source, new RegExp(`<${section} \/>|<${section}\/>`));
   }
 });
+
+test('selected work and experience reflect the current portfolio', () => {
+  const titles = projects.map(({ title }) => title);
+  for (const title of ['Student Records on AWS', 'Entertainment Guild', 'Wine Quality Classification']) {
+    assert.ok(titles.includes(title), 'missing project: ' + title);
+  }
+  assert.equal(new Set(titles).size, titles.length);
+  assert.ok(titles.every((title) => !/directsend/i.test(title)));
+  assert.match(experience[0].company, /Port Waratah Coal Services/);
+});

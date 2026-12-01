@@ -3,7 +3,7 @@ export const siteUrl = 'https://robinm.online';
 export const siteTitle = 'Robin Mahato | Full-Stack Developer';
 
 export const siteDescription =
-  'Portfolio of Robin Mahato, a Bachelor of Information Technology student and full-stack developer building web, AI and systems projects with React, Node.js, TypeScript, Java and PostgreSQL.';
+  'Robin Mahato is a Newcastle-based full-stack developer and final-year IT student. Explore his work in web engineering, AWS cloud deployments and Python machine learning.';
 
 export const defaultMetadata = {
   metadataBase: new URL(siteUrl),

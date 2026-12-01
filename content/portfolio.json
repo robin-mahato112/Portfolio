@@ -15,7 +15,7 @@
     "lineOne": "BUILDING",
     "accentLine": "USEFUL",
     "lineThree": "SYSTEMS.",
-    "summary": "I build web apps and work through the details that make them useful. Currently studying Information Technology at the University of Newcastle, with projects in personal finance, file transfer and course enrolment."
+    "summary": "I'm a final-year IT student at the University of Newcastle. At Port Waratah Coal Services, I've worked on invoice-processing automation with C# and Azure. My projects cover full-stack web development, AWS deployments and applied machine learning."
   },
   "highlights": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "label": "Selected work",
-      "value": "4 projects",
-      "detail": "Web apps and systems"
+      "value": "Web, cloud & data",
+      "detail": "Full-stack systems and applied ML"
     },
     {
       "label": "Education",
@@ -76,46 +76,68 @@
       "linkUrl": "https://github.com/robin-mahato112/budgetbrain"
     },
     {
-      "title": "DirectSend",
-      "badge": "Peer-to-peer CLI",
-      "built": "Send a file between two computers with a short transfer token. WebRTC carries the file directly between peers; a small WebSocket server handles the connection setup.",
+      "title": "Student Records on AWS",
+      "badge": "Cloud computing capstone",
+      "built": "Deployed and tested a student records web app on AWS. I started with the app and MySQL on one EC2 instance, then moved the database to Amazon RDS.",
       "scope": [
-        "Streaming transfers with progress reporting and bounded backpressure",
-        "SHA-256 integrity verification and local filename sanitisation",
-        "Token-based rooms with expiry, duplicate-room and peer-limit handling",
-        "Two-workspace monorepo with automated Node tests"
+        "Configured VPC networking and security groups for the app and database.",
+        "Worked with an Application Load Balancer, target health checks and EC2 Auto Scaling for the app tier.",
+        "Verified create, read, update and delete operations after the database migration."
       ],
       "tech": [
-        "TypeScript",
-        "Node.js",
-        "WebRTC",
-        "WebSockets",
-        "SHA-256",
-        "Node test runner"
+        "AWS EC2",
+        "Amazon RDS",
+        "VPC",
+        "Application Load Balancer",
+        "EC2 Auto Scaling",
+        "MySQL",
+        "Node.js"
       ],
-      "status": "No identity management, transfer resumption or bundled TURN credentials.",
-      "linkLabel": "GitHub",
-      "linkUrl": "https://github.com/robin-mahato112/Secured-P2P-file-transfer-CLI"
+      "status": "AWS Academy coursework deployment.",
+      "linkLabel": "",
+      "linkUrl": ""
     },
     {
-      "title": "FleetWise",
-      "badge": "First place - Innovate for Impact",
-      "built": "A fleet-management prototype built with a six-person team for HealthWISE. We brought vehicle bookings and records into one workflow and won first place at Innovate for Impact in May 2026.",
+      "title": "Entertainment Guild",
+      "badge": "Full-stack web engineering",
+      "built": "A team e-commerce project backed by a university SQL Server database. I focused on the customer shopping flow, from browsing products to order confirmation.",
       "scope": [
-        "Collaborated within a six-person team under a fixed event deadline",
-        "Centralised fragmented vehicle booking and record-keeping workflows",
-        "Helped shape and present a practical solution for a regional not-for-profit",
-        "Achieved first place in an event involving more than 200 technology participants"
+        "Built product browsing, cart and checkout screens around the existing REST API.",
+        "Handled out-of-stock items, session expiry and accidental double submission.",
+        "Verified the flow with automated tests and a simulated payment in an isolated demo."
       ],
       "tech": [
-        "Applied AI",
-        "Rapid prototyping",
-        "Team delivery",
-        "Product presentation"
+        "React",
+        "JavaScript",
+        "REST APIs",
+        "SQL Server",
+        "Docker",
+        "Postman"
       ],
-      "status": "Hackathon prototype built for HealthWISE; first-place team result.",
-      "linkLabel": "Event article",
-      "linkUrl": "https://hunterheadline.com.au/article/ngm-group-hackathon-delivers-digital-solutions-for-regional-charities"
+      "status": "University team project; checkout used simulated payments.",
+      "linkLabel": "GitHub",
+      "linkUrl": "https://github.com/robin-mahato112/Web-Programming"
+    },
+    {
+      "title": "Wine Quality Classification",
+      "badge": "Python & machine learning",
+      "built": "Compared Random Forest and Logistic Regression to predict wine quality from chemical measurements. The goal was to measure how well each model worked on unseen data.",
+      "scope": [
+        "Removed exact duplicate rows before splitting to prevent train/test overlap.",
+        "Used cross-validation for model comparison and kept the test set separate for final evaluation.",
+        "Random Forest reached 85.9% on the held-out test set, compared with 53.4% for a majority-class baseline."
+      ],
+      "tech": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Jupyter",
+        "Random Forest",
+        "Logistic Regression"
+      ],
+      "status": "University team project; results refer to this dataset and test split.",
+      "linkLabel": "",
+      "linkUrl": ""
     },
     {
       "title": "UniX Course Enrolment System",
@@ -138,9 +160,44 @@
       "status": "Private university project; no public repository.",
       "linkLabel": "",
       "linkUrl": ""
+    },
+    {
+      "title": "FleetWise",
+      "badge": "First place - Innovate for Impact",
+      "built": "A fleet-management prototype built with a six-person team for HealthWISE. We brought vehicle bookings and records into one workflow and won first place at Innovate for Impact in May 2026.",
+      "scope": [
+        "Collaborated within a six-person team under a fixed event deadline",
+        "Centralised fragmented vehicle booking and record-keeping workflows",
+        "Helped shape and present a practical solution for a regional not-for-profit",
+        "Achieved first place in an event involving more than 200 technology participants"
+      ],
+      "tech": [
+        "Applied AI",
+        "Rapid prototyping",
+        "Team delivery",
+        "Product presentation"
+      ],
+      "status": "Hackathon prototype built for HealthWISE; first-place team result.",
+      "linkLabel": "Event article",
+      "linkUrl": "https://hunterheadline.com.au/article/ngm-group-hackathon-delivers-digital-solutions-for-regional-charities"
     }
   ],
   "experience": [
+    {
+      "role": "Software Development Placement",
+      "company": "Port Waratah Coal Services, Newcastle, NSW",
+      "dates": "2026",
+      "details": [
+        "Contributed to an existing invoice-processing workflow using C#, SQL Server and Azure Document Intelligence.",
+        "Tested how the workflow handles missing or incorrect invoice fields and investigated extraction issues to distinguish document-reading from validation problems."
+      ],
+      "tags": [
+        "C# / .NET",
+        "Azure Document Intelligence",
+        "SQL Server",
+        "Testing & debugging"
+      ]
+    },
     {
       "role": "Network Support Intern",
       "company": "Mobile Solution & Training Center, Kathmandu, Nepal",
@@ -173,6 +230,7 @@
       "items": [
         "Node.js",
         "Express",
+        ".NET",
         "Spring Boot",
         "Spring Security",
         "REST APIs"
@@ -183,7 +241,8 @@
       "items": [
         "PostgreSQL",
         "Prisma ORM",
-        "MySQL"
+        "MySQL",
+        "SQL Server"
       ]
     },
     {
@@ -191,6 +250,7 @@
       "items": [
         "JavaScript",
         "TypeScript",
+        "C#",
         "Java",
         "Python",
         "SQL"
@@ -210,6 +270,7 @@
         "Git",
         "GitHub",
         "Vercel",
+        "AWS",
         "Azure",
         "Docker",
         "VS Code"
@@ -220,7 +281,7 @@
     {
       "degree": "Bachelor of Information Technology",
       "institution": "University of Newcastle, Callaghan, NSW",
-      "dates": "Expected July 2027",
+      "dates": "Final year",
       "highlights": [
         "International Excellence Scholarship - AUD 15,000 per year",
         "Practical focus across software development, data, cloud and systems"
