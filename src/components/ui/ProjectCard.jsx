@@ -26,7 +26,7 @@ export default function ProjectCard({ project, index }) {
           <summary>Engineering notes <ChevronDown size={16} aria-hidden="true" /></summary>
           <ul className="project-scope">{project.scope.map((item) => <li key={item}>{item}</li>)}</ul>
           <p className="project-status">{project.status}</p>
-          {isBudget && <figure className="project-screenshot"><Image src="/images/budgetbrain-login.png" alt="BudgetBrain sign-in page with email and password fields" width={1876} height={829} sizes="(max-width: 700px) 90vw, 800px" /><figcaption>BudgetBrain / sign-in interface</figcaption></figure>}
+          {isBudget && <figure className="project-screenshot"><Image src="/images/budgetbrain-login.png" alt="BudgetBrain sign-in page with email and password fields" width={1876} height={829} sizes="(min-width: 1440px) 580px, (min-width: 900px) 42vw, 85vw" /><figcaption>BudgetBrain / sign-in interface</figcaption></figure>}
         </details>
         {isBudget && <details className="project-details demo-details"><summary>Try the budget calculator <ChevronDown size={16} aria-hidden="true" /></summary><BudgetLab /></details>}
       </div>
