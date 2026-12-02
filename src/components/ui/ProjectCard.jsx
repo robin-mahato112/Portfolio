@@ -19,7 +19,7 @@ export default function ProjectCard({ project, index }) {
           {project.tech.map((item) => <li key={item}>{item}</li>)}
         </ul>
         <div className="project-actions">
-          {project.links.map((link) => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}
+          {project.links.map((link) => <a className="text-link" key={link.href} href={link.href} aria-label={`${link.label} for ${project.title}`} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}
           {!project.links.length && <span className="private-project">Private coursework</span>}
         </div>
         <details className="project-details">
