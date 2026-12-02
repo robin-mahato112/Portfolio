@@ -5,12 +5,15 @@ import { Moon, Sun } from 'lucide-react';
 
 const themeEvent = 'portfolio-theme-change';
 
+let sessionTheme = null;
+
 function getStoredTheme() {
+  if (sessionTheme) return sessionTheme;
   try {
     const saved = localStorage.getItem('portfolio-theme');
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    // System preference remains available when storage is blocked.
+    // Use the default until the visitor chooses a theme.
   }
 
   return 'light';
@@ -38,8 +41,9 @@ export default function ThemeToggle() {
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem('portfolio-theme', next);
+      sessionTheme = null;
     } catch {
-      // The selected theme still applies for this page when storage is unavailable.
+      sessionTheme = next;
     }
     window.dispatchEvent(new Event(themeEvent));
   }
