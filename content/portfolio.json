@@ -20,8 +20,8 @@
   "highlights": [
     {
       "label": "Hackathon",
-      "value": "First place",
-      "detail": "Innovate for Impact, 2026"
+      "value": "HealthWISE challenge winner (team)",
+      "detail": "FleetOps · Innovate for Impact, 2026"
     },
     {
       "label": "Selected work",
@@ -162,14 +162,12 @@
       "linkUrl": ""
     },
     {
-      "title": "FleetWise",
-      "badge": "First place - Innovate for Impact",
-      "built": "A fleet-management prototype built with a six-person team for HealthWISE. We brought vehicle bookings and records into one workflow and won first place at Innovate for Impact in May 2026.",
+      "title": "FleetOps",
+      "badge": "HealthWISE challenge winner (team)",
+      "built": "Our team built a fleet-management prototype for HealthWISE. I gathered requirements and built the AI chatbot for fleet administrators.",
       "scope": [
-        "Collaborated within a six-person team under a fixed event deadline",
-        "Centralised fragmented vehicle booking and record-keeping workflows",
-        "Helped shape and present a practical solution for a regional not-for-profit",
-        "Achieved first place in an event involving more than 200 technology participants"
+        "Gathered requirements around vehicle bookings and trip records",
+        "Built the admin chatbot to answer questions about fleet activity"
       ],
       "tech": [
         "Applied AI",
@@ -177,9 +175,9 @@
         "Team delivery",
         "Product presentation"
       ],
-      "status": "Hackathon prototype built for HealthWISE; first-place team result.",
-      "linkLabel": "Event article",
-      "linkUrl": "https://hunterheadline.com.au/article/ngm-group-hackathon-delivers-digital-solutions-for-regional-charities"
+      "status": "Team prototype for the 2026 Innovate for Impact hackathon.",
+      "linkLabel": "View FleetOps on Devpost",
+      "linkUrl": "https://devpost.com/software/fleetops-p13hr6"
     }
   ],
   "experience": [
