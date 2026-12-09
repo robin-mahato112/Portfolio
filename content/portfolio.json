@@ -124,8 +124,7 @@
       "built": "Compared Random Forest and Logistic Regression to predict wine quality from chemical measurements. The goal was to measure how well each model worked on unseen data.",
       "scope": [
         "Removed exact duplicate rows before splitting to prevent train/test overlap.",
-        "Used cross-validation for model comparison and kept the test set separate for final evaluation.",
-        "Random Forest reached 85.9% on the held-out test set, compared with 53.4% for a majority-class baseline."
+        "Used cross-validation for model comparison and kept the test set separate for final evaluation."
       ],
       "tech": [
         "Python",
@@ -135,7 +134,7 @@
         "Random Forest",
         "Logistic Regression"
       ],
-      "status": "University team project; results refer to this dataset and test split.",
+      "status": "University modelling assignment.",
       "linkLabel": "",
       "linkUrl": ""
     },
