@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react';
 import Image from 'next/image';
 import { portfolio } from '../../data/portfolioContent.js';
 
@@ -5,8 +6,8 @@ export default function Certifications() {
   if (!portfolio.certifications?.length) return null;
 
   return (
-    <section id="certifications" className="section evidence-section">
-      <h2>{portfolio.headings.certifications}</h2>
+    <div id="certifications">
+      <h3 className="credential-label"><Award aria-hidden="true" size={20} />{portfolio.headings.certifications}</h3>
       <div className="evidence-grid">
         {portfolio.certifications.map((item) => (
           <article className="evidence-card" key={`${item.title}-${item.issuer}`}>
@@ -14,8 +15,8 @@ export default function Certifications() {
               <Image className="evidence-image" src={item.image} alt={item.imageAlt || `${item.title} certificate`} width={800} height={500} unoptimized />
             )}
             <div className="evidence-content">
-              <p className="eyebrow">{item.issuer}{item.issuedDate ? ` / ${item.issuedDate}` : ''}</p>
-              <h3>{item.title}</h3>
+              <h4>{item.title}</h4>
+              {(item.issuer || item.issuedDate) && <p>{[item.issuer, item.issuedDate].filter(Boolean).join(' · ')}</p>}
               {item.summary && <p>{item.summary}</p>}
               {item.credentialId && <small>Credential ID: {item.credentialId}</small>}
               <div className="evidence-links">
@@ -26,6 +27,6 @@ export default function Certifications() {
           </article>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { projects } from '../src/data/projects.js';
+import { featuredProjects, projects } from '../src/data/projects.js';
+import { portfolio } from '../src/data/portfolioContent.js';
 import { education, experience } from '../src/data/resumeData.js';
 import { links } from '../src/data/links.js';
 import { siteDescription, siteTitle, siteUrl } from '../src/lib/seo.js';
@@ -48,4 +49,18 @@ test('selected work and experience reflect the current portfolio', () => {
   assert.equal(new Set(titles).size, titles.length);
   assert.ok(titles.every((title) => !/directsend/i.test(title)));
   assert.match(experience[0].company, /Port Waratah Coal Services/);
+});
+
+test('homepage highlights one placement and three contributions with distinct evidence', () => {
+  assert.deepEqual(featuredProjects.map(({ title }) => title), ['FleetOps', 'BudgetBrain', 'Entertainment Guild']);
+  assert.ok(experience[0].details.length > 1);
+  assert.equal(new Set(featuredProjects.map(project => project.linkUrl)).size, 3);
+  for (const project of featuredProjects) {
+    assert.ok(project.built.endsWith('?'));
+    assert.ok(project.scope.some(point => point.startsWith('I ') || point.includes(' I ')));
+    assert.equal(project.links.length, 1);
+  }
+  assert.match(featuredProjects[0].badge, /HealthWISE challenge winner/);
+  assert.match(featuredProjects[0].status, /Team/);
+  assert.ok(portfolio.certifications.some(item => item.title === 'Professional Ethical Hacking Training'));
 });

@@ -17,16 +17,19 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <section className="proof-strip" aria-label="Career highlights">
-          {portfolio.highlights.map((highlight) => (
-            <p key={highlight.label}><span>{highlight.label}</span><strong>{highlight.value}</strong><small>{highlight.detail}</small></p>
-          ))}
+        <section id="projects" className="section work">
+          <h2>{portfolio.headings.projectsEyebrow}</h2>
+          <Experience />
+          <Projects />
         </section>
-        <Projects />
-        <Skills />
-        <Experience />
-        <Education />
-        <Certifications />
+        <section id="about" className="section background">
+          <h2>{portfolio.headings.experience}</h2>
+          <div className="credentials">
+            <Education />
+            <Certifications />
+            <Skills />
+          </div>
+        </section>
         <Topics />
         <Contact />
       </main>

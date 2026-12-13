@@ -2,78 +2,86 @@
   "site": {
     "name": "Robin Mahato",
     "title": "Full-Stack Developer",
-    "location": "Newcastle, NSW, Australia",
+    "location": "Newcastle, NSW",
     "email": "mhtrobin123@gmail.com",
     "github": "https://github.com/robin-mahato112",
     "linkedin": "https://www.linkedin.com/in/robin-mahato-50a19a345/",
     "resume": "/uploads/RobinMahato-Resume.pdf",
-    "availability": "Open to internships",
+    "availability": "Open to junior roles and internships",
     "footer": "Built in Newcastle, Australia."
   },
   "hero": {
-    "eyebrow": "Hi, I'm Robin.",
-    "lineOne": "BUILDING",
-    "accentLine": "USEFUL",
-    "lineThree": "SYSTEMS.",
-    "summary": "I'm a final-year IT student at the University of Newcastle. At Port Waratah Coal Services, I've worked on invoice-processing automation with C# and Azure. My projects cover full-stack web development, AWS deployments and applied machine learning."
+    "eyebrow": "Full-stack developer",
+    "lineOne": "Show me the",
+    "accentLine": "workaround.",
+    "lineThree": "I’m Robin, a full-stack developer in Newcastle.",
+    "summary": "If your team checks three systems to answer one question, I can build the tool that puts the answer in one place."
   },
-  "highlights": [
-    {
-      "label": "Hackathon",
-      "value": "First place",
-      "detail": "Innovate for Impact, 2026"
-    },
-    {
-      "label": "Selected work",
-      "value": "Web, cloud & data",
-      "detail": "Full-stack systems and applied ML"
-    },
-    {
-      "label": "Education",
-      "value": "Bachelor of IT",
-      "detail": "University of Newcastle"
-    }
-  ],
+  "highlights": [],
   "lab": {
     "eyebrow": "LIVE EXPERIMENT / 01",
     "heading": "What's left after the essentials?",
     "label": "BUDGETBRAIN AI",
-    "note": "This demonstration uses simulated values and simplified logic. It is not financial advice and does not connect to a bank."
+    "note": "This simplified demo uses sample figures and rounds down to whole dollars. It has no bank connection and provides no financial advice."
   },
   "headings": {
-    "projectsEyebrow": "Things I've been working on",
-    "projects": "Selected work",
-    "experience": "Experience",
-    "skills": "Skills",
+    "projectsEyebrow": "Selected work",
+    "projects": "What I’ve built",
+    "experience": "Background",
+    "skills": "Technical skills",
     "education": "Education",
-    "certifications": "Certifications & Proof",
+    "certifications": "Certification",
     "topics": "More from my work",
-    "contact": "Contact"
+    "contact": "Get in touch"
   },
   "projects": [
     {
-      "title": "BudgetBrain",
-      "badge": "Featured full-stack project",
-      "built": "A payday-planning app that answers a simple question: how much can I spend after rent, bills and essentials? The backend does the maths; AI helps explain the result.",
+      "title": "FleetOps",
+      "badge": "HealthWISE challenge winner",
+      "built": "Which vehicles are available?",
       "scope": [
-        "Deterministic safe-to-spend, protected-money and recovery-gap calculations",
-        "JWT authentication, bcrypt password hashing and Zod validation",
-        "CSV transaction import, affordability checks and recovery scenarios",
-        "Groq AI explains backend results without calculating financial truth"
+        "HealthWISE used calendars, spreadsheets and paper logbooks to manage its fleet. I gathered requirements from the team and built an AI chatbot so administrators could ask about bookings and trips in one place."
       ],
       "tech": [
-        "React 18",
-        "Vite",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Prisma",
-        "Vitest",
-        "Supertest"
+        "React",
+        "Azure",
+        "MongoDB"
       ],
-      "status": "Simulated financial scenarios; no real bank integration.",
-      "linkLabel": "GitHub",
+      "status": "Team prototype · Innovate for Impact 2026",
+      "linkLabel": "Team submission",
+      "linkUrl": "https://devpost.com/software/fleetops-p13hr6"
+    },
+    {
+      "title": "BudgetBrain",
+      "badge": "Personal project",
+      "built": "How much can I spend before payday?",
+      "scope": [
+        "I built a calculator that sets aside rent, bills and essentials before showing what’s left. The backend does the maths, and AI explains the result in plain English."
+      ],
+      "tech": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "status": "Personal project",
+      "linkLabel": "Source code",
       "linkUrl": "https://github.com/robin-mahato112/budgetbrain"
+    },
+    {
+      "title": "Entertainment Guild",
+      "badge": "Team project · Simulated payments",
+      "built": "What if a customer clicks “Confirm” twice?",
+      "scope": [
+        "I built the checkout so a retry reuses the original order attempt ID. That prevents duplicate orders, and if the session expires, the customer can sign back in with their basket intact."
+      ],
+      "tech": [
+        "React",
+        "REST APIs",
+        "SQL Server"
+      ],
+      "status": "University team project",
+      "linkLabel": "Source code",
+      "linkUrl": "https://github.com/robin-mahato112/Web-Programming"
     },
     {
       "title": "Student Records on AWS",
@@ -98,34 +106,12 @@
       "linkUrl": ""
     },
     {
-      "title": "Entertainment Guild",
-      "badge": "Full-stack web engineering",
-      "built": "A team e-commerce project backed by a university SQL Server database. I focused on the customer shopping flow, from browsing products to order confirmation.",
-      "scope": [
-        "Built product browsing, cart and checkout screens around the existing REST API.",
-        "Handled out-of-stock items, session expiry and accidental double submission.",
-        "Verified the flow with automated tests and a simulated payment in an isolated demo."
-      ],
-      "tech": [
-        "React",
-        "JavaScript",
-        "REST APIs",
-        "SQL Server",
-        "Docker",
-        "Postman"
-      ],
-      "status": "University team project; checkout used simulated payments.",
-      "linkLabel": "GitHub",
-      "linkUrl": "https://github.com/robin-mahato112/Web-Programming"
-    },
-    {
       "title": "Wine Quality Classification",
       "badge": "Python & machine learning",
       "built": "Compared Random Forest and Logistic Regression to predict wine quality from chemical measurements. The goal was to measure how well each model worked on unseen data.",
       "scope": [
         "Removed exact duplicate rows before splitting to prevent train/test overlap.",
-        "Used cross-validation for model comparison and kept the test set separate for final evaluation.",
-        "Random Forest reached 85.9% on the held-out test set, compared with 53.4% for a majority-class baseline."
+        "Used cross-validation for model comparison and kept the test set separate for final evaluation."
       ],
       "tech": [
         "Python",
@@ -135,7 +121,7 @@
         "Random Forest",
         "Logistic Regression"
       ],
-      "status": "University team project; results refer to this dataset and test split.",
+      "status": "University modelling assignment.",
       "linkLabel": "",
       "linkUrl": ""
     },
@@ -160,42 +146,21 @@
       "status": "Private university project; no public repository.",
       "linkLabel": "",
       "linkUrl": ""
-    },
-    {
-      "title": "FleetWise",
-      "badge": "First place - Innovate for Impact",
-      "built": "A fleet-management prototype built with a six-person team for HealthWISE. We brought vehicle bookings and records into one workflow and won first place at Innovate for Impact in May 2026.",
-      "scope": [
-        "Collaborated within a six-person team under a fixed event deadline",
-        "Centralised fragmented vehicle booking and record-keeping workflows",
-        "Helped shape and present a practical solution for a regional not-for-profit",
-        "Achieved first place in an event involving more than 200 technology participants"
-      ],
-      "tech": [
-        "Applied AI",
-        "Rapid prototyping",
-        "Team delivery",
-        "Product presentation"
-      ],
-      "status": "Hackathon prototype built for HealthWISE; first-place team result.",
-      "linkLabel": "Event article",
-      "linkUrl": "https://hunterheadline.com.au/article/ngm-group-hackathon-delivers-digital-solutions-for-regional-charities"
     }
   ],
   "experience": [
     {
-      "role": "Software Development Placement",
-      "company": "Port Waratah Coal Services, Newcastle, NSW",
+      "role": "Software development placement",
+      "company": "Port Waratah Coal Services",
       "dates": "2026",
       "details": [
-        "Contributed to an existing invoice-processing workflow using C#, SQL Server and Azure Document Intelligence.",
-        "Tested how the workflow handles missing or incorrect invoice fields and investigated extraction issues to distinguish document-reading from validation problems."
+        "Where did the invoice total go wrong?",
+        "I traced missing and incorrect fields by comparing invoices with Azure’s output and checking validation records in SQL Server. I refined the C# and XML rules that extract dates, amounts and reference numbers."
       ],
       "tags": [
         "C# / .NET",
         "Azure Document Intelligence",
-        "SQL Server",
-        "Testing & debugging"
+        "SQL Server"
       ]
     },
     {
@@ -216,75 +181,38 @@
   ],
   "skills": [
     {
-      "title": "Frontend",
+      "title": "Web",
       "items": [
         "React",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Tailwind CSS"
-      ]
-    },
-    {
-      "title": "Backend",
-      "items": [
-        "Node.js",
-        "Express",
-        ".NET",
-        "Spring Boot",
-        "Spring Security",
-        "REST APIs"
-      ]
-    },
-    {
-      "title": "Databases",
-      "items": [
-        "PostgreSQL",
-        "Prisma ORM",
-        "MySQL",
-        "SQL Server"
-      ]
-    },
-    {
-      "title": "Languages",
-      "items": [
-        "JavaScript",
         "TypeScript",
-        "C#",
-        "Java",
-        "Python",
-        "SQL"
+        "Node.js",
+        "C# / .NET"
       ]
     },
     {
-      "title": "Systems",
+      "title": "Data",
       "items": [
-        "Networking",
-        "Windows",
-        "Systems administration"
+        "SQL Server",
+        "PostgreSQL",
+        "Python"
       ]
     },
     {
-      "title": "Tools & deployment",
+      "title": "Cloud",
       "items": [
-        "Git",
-        "GitHub",
-        "Vercel",
         "AWS",
         "Azure",
-        "Docker",
-        "VS Code"
+        "Docker"
       ]
     }
   ],
   "education": [
     {
       "degree": "Bachelor of Information Technology",
-      "institution": "University of Newcastle, Callaghan, NSW",
+      "institution": "University of Newcastle",
       "dates": "Final year",
       "highlights": [
-        "International Excellence Scholarship - AUD 15,000 per year",
-        "Practical focus across software development, data, cloud and systems"
+        "International Excellence Scholarship"
       ],
       "courses": [
         "Applied AI",
@@ -296,11 +224,15 @@
       ]
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "title": "Professional Ethical Hacking Training"
+    }
+  ],
   "topics": [],
   "contact": {
     "command": "Get in touch",
-    "headline": "Have something in mind?",
-    "summary": "I'm looking for software internships and junior development opportunities. Happy to talk about a role, a project, or how something works."
+    "headline": "What would you hand me on Monday?",
+    "summary": "Tell me about the task your team keeps putting off. I’m looking for a junior developer role or software engineering internship."
   }
 }

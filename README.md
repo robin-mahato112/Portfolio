@@ -41,7 +41,7 @@ The production build is statically exported to `out/`.
 - `src/lib/seo.js`: canonical URL and social metadata
 - `site.resume` in the content file: selected downloadable resume
 
-The interface defaults to light mode. Project engineering notes and the BudgetBrain calculator use native disclosures, so the page stays compact and the written details remain available without JavaScript. Contact uses an email link and a copy button; it does not submit messages to a server.
+The interface defaults to light mode. The hero uses lineOne and accentLine for the headline, followed by lineThree and summary as the introduction. Selected work shows the first experience and the first three projects in editor order. The first experience detail and each featured project description pose the question. The remaining experience details and project scope entries describe Robin’s contribution. Additional projects and roles are retained for future edits. The BudgetBrain demo expands inline. The text and project links remain accessible without JavaScript. Contact uses an email link and a copy button; it does not submit messages to a server.
 
 The editor supports projects, proof highlights, experience, skill groups, education, certifications, PDFs/images, custom topic sections and contact copy. Omit details that cannot be supported by the resume or project source.
 
