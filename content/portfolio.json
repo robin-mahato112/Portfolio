@@ -52,6 +52,39 @@
       "linkUrl": "https://devpost.com/software/fleetops-p13hr6"
     },
     {
+      "title": "Student Records on AWS",
+      "badge": "Cloud computing capstone",
+      "built": "What happens when traffic spikes?",
+      "scope": [
+        "I moved MySQL to Amazon RDS and put the Node.js app behind a load balancer. During a 10-minute load test, AWS Auto Scaling increased capacity from two to four healthy EC2 instances across two Availability Zones."
+      ],
+      "tech": [
+        "Amazon EC2",
+        "Amazon RDS",
+        "Auto Scaling",
+        "CloudWatch"
+      ],
+      "status": "The load test sent 599,998 requests to the homepage and reported zero errors. I tested creating, reading, updating and deleting student records separately after the migration.",
+      "linkLabel": "",
+      "linkUrl": ""
+    },
+    {
+      "title": "Wine Quality Classification",
+      "badge": "Machine learning project",
+      "built": "Can a model predict wine quality from 11 chemical measurements?",
+      "scope": [
+        "I removed 362 duplicate rows before splitting the data and used five-fold cross-validation to tune two classifiers. On 433 unseen records, Random Forest made 12 fewer errors than Logistic Regression."
+      ],
+      "tech": [
+        "Python",
+        "pandas",
+        "scikit-learn"
+      ],
+      "status": "Random Forest correctly classified 379 of 433 wines (87.53%). Logistic Regression got 367 right (84.76%). I kept these records out of training and model selection.",
+      "linkLabel": "",
+      "linkUrl": ""
+    },
+    {
       "title": "BudgetBrain",
       "badge": "Personal project",
       "built": "How much can I spend before payday?",
@@ -82,48 +115,6 @@
       "status": "University team project",
       "linkLabel": "Source code",
       "linkUrl": "https://github.com/robin-mahato112/Web-Programming"
-    },
-    {
-      "title": "Student Records on AWS",
-      "badge": "Cloud computing capstone",
-      "built": "Deployed and tested a student records web app on AWS. I started with the app and MySQL on one EC2 instance, then moved the database to Amazon RDS.",
-      "scope": [
-        "Configured VPC networking and security groups for the app and database.",
-        "Worked with an Application Load Balancer, target health checks and EC2 Auto Scaling for the app tier.",
-        "Verified create, read, update and delete operations after the database migration."
-      ],
-      "tech": [
-        "AWS EC2",
-        "Amazon RDS",
-        "VPC",
-        "Application Load Balancer",
-        "EC2 Auto Scaling",
-        "MySQL",
-        "Node.js"
-      ],
-      "status": "AWS Academy coursework deployment.",
-      "linkLabel": "",
-      "linkUrl": ""
-    },
-    {
-      "title": "Wine Quality Classification",
-      "badge": "Python & machine learning",
-      "built": "Compared Random Forest and Logistic Regression to predict wine quality from chemical measurements. The goal was to measure how well each model worked on unseen data.",
-      "scope": [
-        "Removed exact duplicate rows before splitting to prevent train/test overlap.",
-        "Used cross-validation for model comparison and kept the test set separate for final evaluation."
-      ],
-      "tech": [
-        "Python",
-        "pandas",
-        "scikit-learn",
-        "Jupyter",
-        "Random Forest",
-        "Logistic Regression"
-      ],
-      "status": "University modelling assignment.",
-      "linkLabel": "",
-      "linkUrl": ""
     },
     {
       "title": "UniX Course Enrolment System",
@@ -190,19 +181,27 @@
       ]
     },
     {
-      "title": "Data",
+      "title": "Cloud",
       "items": [
-        "SQL Server",
-        "PostgreSQL",
-        "Python"
+        "AWS EC2",
+        "RDS",
+        "Azure",
+        "Docker"
       ]
     },
     {
-      "title": "Cloud",
+      "title": "Data",
       "items": [
-        "AWS",
-        "Azure",
-        "Docker"
+        "SQL Server",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "Machine learning",
+      "items": [
+        "Python",
+        "pandas",
+        "scikit-learn"
       ]
     }
   ],

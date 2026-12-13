@@ -6,7 +6,7 @@ export default function ProjectCard({ project, index, id }) {
   const isWinner = project.badge?.toLowerCase().includes('winner');
 
   return (
-    <article className="project" id={id}>
+    <article className="project" id={id || project.anchor}>
       <span className="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div className="project-heading">
         <h3>{project.title}</h3>
@@ -22,6 +22,12 @@ export default function ProjectCard({ project, index, id }) {
         <ul className="tech-list" aria-label="Technologies">
           {project.tech?.map((item) => <li key={item}>{item}</li>)}
         </ul>
+        {project.anchor && project.status && (
+          <details className="demo-details">
+            <summary aria-label={`Test results for ${project.title}`}>Test results <ChevronDown size={16} aria-hidden="true" /></summary>
+            <p className="result-note">{project.status}</p>
+          </details>
+        )}
         {isBudget && (
           <details className="demo-details">
             <summary>Try the budget calculator <ChevronDown size={16} aria-hidden="true" /></summary>

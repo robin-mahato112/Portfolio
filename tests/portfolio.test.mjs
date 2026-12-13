@@ -51,16 +51,34 @@ test('selected work and experience reflect the current portfolio', () => {
   assert.match(experience[0].company, /Port Waratah Coal Services/);
 });
 
-test('homepage highlights one placement and three contributions with distinct evidence', () => {
-  assert.deepEqual(featuredProjects.map(({ title }) => title), ['FleetOps', 'BudgetBrain', 'Entertainment Guild']);
+test('homepage highlights one placement and five contributions with distinct evidence', () => {
+  assert.deepEqual(featuredProjects.map(({ title }) => title), ['FleetOps', 'Student Records on AWS', 'Wine Quality Classification', 'BudgetBrain', 'Entertainment Guild']);
   assert.ok(experience[0].details.length > 1);
-  assert.equal(new Set(featuredProjects.map(project => project.linkUrl)).size, 3);
+  const publicLinks = featuredProjects.filter(project => !project.anchor);
+  assert.equal(new Set(publicLinks.map(project => project.linkUrl)).size, 3);
   for (const project of featuredProjects) {
     assert.ok(project.built.endsWith('?'));
     assert.ok(project.scope.some(point => point.startsWith('I ') || point.includes(' I ')));
-    assert.equal(project.links.length, 1);
+    assert.equal(project.links.length, project.anchor ? 0 : 1);
   }
   assert.match(featuredProjects[0].badge, /HealthWISE challenge winner/);
   assert.match(featuredProjects[0].status, /Team/);
   assert.ok(portfolio.certifications.some(item => item.title === 'Professional Ethical Hacking Training'));
+});
+
+test('cloud and ML results specify what was measured', () => {
+  const cloud = featuredProjects.find(project => project.anchor === 'aws');
+  const ml = featuredProjects.find(project => project.anchor === 'machine-learning');
+  assert.match(cloud.status, /599,998 requests to the homepage/);
+  assert.match(cloud.status, /zero errors/);
+  assert.ok(ml.status.includes((379 / 433 * 100).toFixed(2) + '%'));
+  assert.ok(ml.status.includes((367 / 433 * 100).toFixed(2) + '%'));
+  assert.ok(ml.scope[0].includes((379 - 367) + ' fewer errors'));
+});
+
+test('the legacy resume and both portfolio links serve the same PDF', async () => {
+  const original = await readFile(new URL('../public/resume.pdf', import.meta.url));
+  const current = await readFile(new URL(`../public${links.resume}`, import.meta.url));
+  assert.equal(current.subarray(0, 5).toString(), '%PDF-');
+  assert.deepEqual(original, current);
 });

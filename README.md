@@ -39,9 +39,9 @@ The production build is statically exported to `out/`.
 - `tina/config.js`: editor fields, collections and repository media configuration
 - `public/uploads/`: certificate images, PDFs and proof documents uploaded by Tina
 - `src/lib/seo.js`: canonical URL and social metadata
-- `site.resume` in the content file: selected downloadable resume
+- `site.resume` in the content file selects the downloadable resume. Keep `public/resume.pdf` identical for visitors with the earlier link.
 
-The interface defaults to light mode. The hero uses lineOne and accentLine for the headline, followed by lineThree and summary as the introduction. Selected work shows the first experience and the first three projects in editor order. The first experience detail and each featured project description pose the question. The remaining experience details and project scope entries describe Robin’s contribution. Additional projects and roles are retained for future edits. The BudgetBrain demo expands inline. The text and project links remain accessible without JavaScript. Contact uses an email link and a copy button; it does not submit messages to a server.
+The interface defaults to light mode. The hero uses lineOne and accentLine for the headline, followed by lineThree and summary as the introduction. Selected work shows the first experience and the first five projects in editor order. The first experience detail and each featured project description pose the question. The remaining experience details and project scope entries describe Robin’s contribution. Additional projects and roles are retained for future edits. AWS and machine learning entries use the scope/status note for test results. The BudgetBrain demo expands inline. The text and project links remain accessible without JavaScript. Contact uses an email link and a copy button; it does not submit messages to a server.
 
 The editor supports projects, proof highlights, experience, skill groups, education, certifications, PDFs/images, custom topic sections and contact copy. Omit details that cannot be supported by the resume or project source.
 
